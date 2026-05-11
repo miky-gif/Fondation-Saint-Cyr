@@ -53,40 +53,37 @@
       transform: translateY(0) !important;
     }
 
-    /* Styles spécifiques WhatsApp */
-    #whatsapp-global {
-      position: fixed !important;
-      bottom: 24px !important;
-      right: 24px !important;
-      z-index: 99999 !important;
-      background-color: #25D366 !important;
-      color: white !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 12px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-      transition: all 0.3s ease;
-      opacity: 1 !important;
-      text-decoration: none !important;
+    @keyframes whatsappRingPulse {
+      0% {
+        transform: scale(1);
+        opacity: .65;
+      }
+      70% {
+        transform: scale(1.55);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.55);
+        opacity: 0;
+      }
     }
 
-    @media (max-width: 768px) {
-      #whatsapp-global {
-        width: 56px !important;
-        height: 56px !important;
-        border-radius: 50% !important;
-        padding: 0 !important;
-      }
-      #whatsapp-text { display: none !important; }
+    .whatsapp-circle {
+      box-shadow: 0 8px 32px rgba(37, 211, 102, 0.5);
     }
 
-    @media (min-width: 769px) {
-      #whatsapp-global {
-        padding: 12px 24px !important;
-        border-radius: 16px !important;
-      }
-      #whatsapp-global:hover { transform: scale(1.05); }
+    .whatsapp-circle::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 2px solid rgba(37, 211, 102, 0.7);
+      animation: whatsappRingPulse 2s ease-out infinite;
+      pointer-events: none;
+    }
+
+    .whatsapp-circle:hover {
+      box-shadow: 0 12px 42px rgba(37, 211, 102, 0.7);
     }
 
     .carousel-slide {
@@ -108,8 +105,6 @@
   <header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
     <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-8">
       <a href="#home" class="flex items-center gap-3">
-        <img src="images/plaque_saint_cyr.jpg" alt="Logo officiel de la Fondation Saint Cyr"
-          class="h-10 w-auto rounded-lg shadow-lg shadow-gold/10 hover:scale-[1.02] transition-transform duration-500">
         <span class="hidden font-serif text-2xl font-semibold text-gold sm:inline">Fondation Saint Cyr</span>
       </a>
       <ul class="hidden items-center gap-8 text-xs font-semibold uppercase tracking-[0.2em] text-cream/85 lg:flex">
@@ -832,19 +827,17 @@
     </div>
   </footer>
 
-  <!-- WHATSAPP BUTTON - NEW VERSION -->
-  <a id="whatsappBtn" 
+  <!-- WHATSAPP FLOAT -->
+  <a id="whatsappBtn"
      href="https://wa.me/237659510567?text=Bonjour%20Fondation%20Saint%20Cyr%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20vos%20programmes%20et%20vos%20besoins%20en%20%C3%A9quipement."
-     target="_blank" 
-     class="fixed bottom-6 right-6 z-[99999] flex items-center gap-3 bg-[#25D366] text-white shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 rounded-full md:rounded-2xl px-4 py-3 md:px-6">
-    
-    <!-- SVG Icon -->
-    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 24 24">
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Contacter Fondation Saint Cyr sur WhatsApp"
+     class="whatsapp-circle fixed bottom-5 right-5 z-[99999] flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#25D366] text-white transition-all duration-300 hover:scale-110 active:scale-95 md:h-16 md:w-16">
+    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.472-.148-.67.15-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.485-.888-.788-1.48-1.76-1.653-2.034-.173-.274-.018-.422.13-.56.134-.134.298-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.372-.05-.52-.1-.149-.67-1.612-.917-2.207-.24-.595-.49-.51-.67-.52-.18-.01-.37-.01-.52-.01-.15 0-.52.06-.79.37-.27.31-1.03 1.01-1.03 2.46 0 1.45 1.06 2.85 1.21 3.05.15.2 2.1 3.2 5.1 4.49.3.13.53.2.72.26.3.1.58.08.8.05.22-.04.7-.29 1.2-.79.5-.5.95-1.2 1.07-1.55.12-.35.08-.66-.02-.9z"/>
       <path d="M12 2C6.48 2 2 6.59 2 12.25c0 2.78.99 5.33 2.64 7.3L3 22l2.58-1.4c1.8 1.1 3.9 1.7 6.12 1.7 5.52 0 10-4.59 10-10.25S17.52 2 12 2zm0 18.25c-1.9 0-3.7-.6-5.2-1.7l-.4-.25-3.1 1.6.8-3.1-.3-.35C3.3 15.3 2.5 13.8 2.5 12.25 2.5 7.7 6.7 4 12 4s9.5 3.7 9.5 8.25-4.2 8.25-9.5 8.25z"/>
     </svg>
-
-    <span class="hidden md:inline font-medium text-sm">WhatsApp</span>
   </a>
 
   <script>
