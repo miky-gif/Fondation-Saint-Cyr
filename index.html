@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fondation Saint Cyr - Quality Urology for All Cameroon</title>
+  <meta name="description"
+    content="Site officiel de la Fondation Saint Cyr, fondation médicale urologique basée à Bonapriso, Douala, Cameroun.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: "#0a1628",
+            "deep-blue": "#102040",
+            gold: "#c9923a",
+            "gold-light": "#e4b96a",
+            cream: "#f5f0e8",
+            "text-muted": "#7a8fa6"
+          },
+          fontFamily: {
+            serif: ["Cormorant Garamond", "serif"],
+            sans: ["DM Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .hero-overlay {
+      background: linear-gradient(120deg, rgba(10, 22, 40, .88), rgba(10, 22, 40, .72));
+    }
+
+    .reveal-ready {
+      opacity: 0;
+      transform: translateY(2rem);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal-show {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    /* Styles spécifiques WhatsApp */
+    #whatsapp-global {
+      position: fixed !important;
+      bottom: 24px !important;
+      right: 24px !important;
+      z-index: 99999 !important;
+      background-color: #25D366 !important;
+      color: white !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      opacity: 1 !important;
+      text-decoration: none !important;
+    }
+
+    @media (max-width: 768px) {
+      #whatsapp-global {
+        width: 56px !important;
+        height: 56px !important;
+        border-radius: 50% !important;
+        padding: 0 !important;
+      }
+      #whatsapp-text { display: none !important; }
+    }
+
+    @media (min-width: 769px) {
+      #whatsapp-global {
+        padding: 12px 24px !important;
+        border-radius: 16px !important;
+      }
+      #whatsapp-global:hover { transform: scale(1.05); }
+    }
+
+    .carousel-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity .8s ease;
+    }
+    .carousel-slide.active {
+      opacity: 1;
+      z-index: 2;
+    }
+  </style>
+</head>
+
+<body class="bg-navy font-sans text-cream antialiased">
+
+  <!-- SECTION NAVIGATION -->
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-8">
+      <a href="#home" class="flex items-center gap-3">
+        <img src="images/plaque_saint_cyr.jpg" alt="Logo officiel de la Fondation Saint Cyr"
+          class="h-10 w-auto rounded-lg shadow-lg shadow-gold/10 hover:scale-[1.02] transition-transform duration-500">
+        <span class="hidden font-serif text-2xl font-semibold text-gold sm:inline">Fondation Saint Cyr</span>
+      </a>
+      <ul class="hidden items-center gap-8 text-xs font-semibold uppercase tracking-[0.2em] text-cream/85 lg:flex">
+        <li><a href="#mission" class="transition hover:text-gold-light">Mission</a></li>
+        <li><a href="#programmes" class="transition hover:text-gold-light">Programmes</a></li>
+        <li><a href="#plateau-technique" class="transition hover:text-gold-light">Our Facilities</a></li>
+        <li><a href="#mankoo" class="transition hover:text-gold-light">Manko'o</a></li>
+        <li><a href="#dons" class="transition hover:text-gold-light">Dons</a></li>
+        <li><a href="#galerie" class="transition hover:text-gold-light">Galerie</a></li>
+        <li><a href="#contact" class="transition hover:text-gold-light">Contact</a></li>
+      </ul>
+      <a id="ctaDonateTop" href="#dons"
+        class="hidden rounded-lg border border-gold px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-gold transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-gold/20 hover:bg-gold hover:text-navy active:scale-95 lg:inline-block">Donate
+        Equipment</a>
+      <button id="menuBtn"
+        class="group inline-flex h-11 w-11 items-center justify-center rounded-lg border border-gold/50 text-gold lg:hidden"
+        aria-label="Ouvrir le menu mobile" aria-expanded="false">
+        <span class="relative block h-5 w-6">
+          <span class="menu-line absolute left-0 top-0 h-0.5 w-6 bg-current transition-all duration-300"></span>
+          <span class="menu-line absolute left-0 top-2 h-0.5 w-6 bg-current transition-all duration-300"></span>
+          <span class="menu-line absolute left-0 top-4 h-0.5 w-6 bg-current transition-all duration-300"></span>
+        </span>
+      </button>
+    </nav>
+    <div id="mobileMenu" class="mx-4 hidden rounded-xl border border-gold/30 bg-navy/95 p-4 backdrop-blur-md lg:hidden">
+      <div class="space-y-2 text-sm uppercase tracking-[0.16em]">
+        <a href="#mission"
+          class="mobile-link block rounded-md px-3 py-2 hover:bg-gold/10 hover:text-gold-light">Mission</a>
+        <a href="#programmes"
+          class="mobile-link block rounded-md px-3 py-2 hover:bg-gold/10 hover:text-gold-light">Programmes</a>
+        <a href="#plateau-technique"
+          class="mobile-link block rounded-md px-3 py-2 hover:bg-gold/10 hover:text-gold-light">Our Facilities</a>
+        <a href="#mankoo"
+          class="mobile-link block rounded-md px-3 py-2 hover:bg-gold/10 hover:text-gold-light">Manko'o</a>
+        <a href="#dons" class="mobile-link block rounded-md px-3 py-2 hover:bg-gold/10 hover:text-gold-light">Donate
+          Equipment</a>
+        <a href="#galerie"
+          class="mobile-link block rounded-md px-3 py-2 hover:bg-gold/10 hover:text-gold-light">Galerie</a>
+        <a href="#contact"
+          class="mobile-link block rounded-md px-3 py-2 hover:bg-gold/10 hover:text-gold-light">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION HERO -->
+    <section id="home" class="relative min-h-screen overflow-hidden">
+      <img src="images/entree_du_centre.jpg" alt="Entrée du Centre Saint Cyr à Bonapriso, Douala"
+        class="absolute inset-0 h-full w-full object-cover object-center">
+      <div class="hero-overlay absolute inset-0"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(201,146,58,.2),transparent_45%)]"></div>
+      <div class="relative mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-4 pb-10 pt-36 md:px-8">
+        <div class="grid items-end gap-10 lg:grid-cols-[1fr_auto]">
+          <div class="max-w-3xl">
+            <p class="mb-8 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+              <span class="h-px w-8 bg-gold"></span>Douala, Cameroon · Est. 2025
+            </p>
+            <h1 class="font-serif text-5xl font-light leading-[1.05] text-white md:text-7xl">Quality Urology<br><em
+                class="italic text-gold">For Every</em><br>Cameroonian</h1>
+            <p class="mt-4 font-serif text-2xl italic text-cream/75 md:text-3xl">Arrêté Préfectoral N° 302 AP/C19/SASC
+            </p>
+            <p class="mt-8 max-w-2xl text-base leading-8 text-cream/85">A nonprofit foundation dedicated to fighting
+              cancer and providing world-class endoscopic urological care to underserved communities — from Douala to
+              the most remote villages of Cameroon.</p>
+            <div class="mt-10 flex flex-wrap gap-4">
+              <a href="#mankoo"
+                class="rounded-lg bg-gold px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-navy transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-gold/20 hover:bg-gold-light active:scale-95">Manko'o
+                Pilot Program</a>
+              <a href="#dons"
+                class="rounded-lg border border-cream/50 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-gold/20 hover:border-gold hover:text-gold-light active:scale-95">Donate
+                Used Equipment</a>
+            </div>
+          </div>
+          <div class="hidden gap-6 lg:flex lg:flex-col">
+            <div class="text-right">
+              <p class="font-serif text-5xl font-semibold text-gold">0 FCFA</p>
+              <p class="text-xs uppercase tracking-[0.2em] text-cream/70">Cost to Referred Patients</p>
+            </div>
+            <div class="text-right">
+              <p class="font-serif text-5xl font-semibold text-gold">3 yrs</p>
+              <p class="text-xs uppercase tracking-[0.2em] text-cream/70">MOU with Nzueke Foundation</p>
+            </div>
+            <div class="text-right">
+              <p class="font-serif text-5xl font-semibold text-gold">100%</p>
+              <p class="text-xs uppercase tracking-[0.2em] text-cream/70">Reinvested Revenue</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <img src="images/assistance.jpg" alt="Équipe médicale de la Fondation Saint Cyr"
+            class="h-[120px] w-[120px] rounded-2xl border-2 border-gold object-cover object-center shadow-lg shadow-gold/10 hover:scale-[1.02] transition-transform duration-500">
+          <img src="images/salle_operation2.jpg" alt="Équipe en intervention dans le bloc urologique" loading="lazy"
+            class="h-[120px] w-[160px] rounded-2xl border border-gold/40 object-cover shadow-lg shadow-gold/10 hover:scale-[1.02] transition-transform duration-500">
+          <img src="images/salle_attente2.jpg" alt="Accueil des patients au centre médical Saint Cyr" loading="lazy"
+            class="h-[120px] w-[140px] rounded-2xl border border-gold/40 object-cover shadow-lg shadow-gold/10 hover:scale-[1.02] transition-transform duration-500">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION MISSION -->
+    <section id="mission" class="reveal-ready border-y border-gold/25 bg-deep-blue px-4 py-20 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2">
+        <div>
+          <p class="mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+            <span class="h-px w-6 bg-gold"></span>Our Mission
+          </p>
+          <h2 class="font-serif text-4xl font-light leading-tight text-white md:text-6xl">Healing Cameroon —<br><em
+              class="italic text-gold">One Patient at a Time</em></h2>
+          <div class="mt-8 space-y-5 text-base leading-8 text-cream/85">
+            <p>Fondation Saint Cyr is a legally recognized nonprofit foundation headquartered in Bonapriso, Douala, led
+              by Dr. Cyril Kamadjou, Director General of the Saint Cyr Endoscopic Urology Center — one of Cameroon’s
+              most advanced urology facilities.</p>
+            <p>We believe that access to life-saving urological care should not depend on one’s economic status or
+              geographic location. Through our dual-care model, we fund free care for the poor through sustainable
+              revenue from standard patients — ensuring no donor dollar is wasted.</p>
+            <p>Our legal mandate is clear: combat cancer, promote quality healthcare for disadvantaged populations, and
+              develop preventive health across all of Cameroon.</p>
+          </div>
+          <img src="images/salle_patient3.jpg" alt="Prise en charge des patients dans une salle de soins" loading="lazy"
+            class="img-polish mt-8 w-full rounded-2xl object-cover hover:scale-[1.02] transition-transform duration-500">
+        </div>
+        <div class="space-y-6">
+          <img src="images/salle_consultation.jpg" alt="Salle de consultation urologique du Centre Saint Cyr"
+            loading="lazy"
+            class="img-polish w-full rounded-2xl border border-gold/40 object-cover shadow-xl shadow-gold/20 hover:scale-[1.02] transition-transform duration-500">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <article class="rounded-xl border border-gold/30 bg-gold/10 p-5">
+              <h3 class="font-serif text-2xl font-semibold text-gold">Cancer Care</h3>
+              <p class="mt-2 text-sm leading-7 text-text-muted">Urological cancer detection, endoscopic treatment, and
+                follow-up for all Cameroonians.</p>
+            </article>
+            <article class="rounded-xl border border-gold/30 bg-gold/10 p-5">
+              <h3 class="font-serif text-2xl font-semibold text-gold">Zero-Cost Care</h3>
+              <p class="mt-2 text-sm leading-7 text-text-muted">Full free care for indigent patients and Nzueke
+                Foundation referrals — no exceptions.</p>
+            </article>
+            <article class="rounded-xl border border-gold/30 bg-gold/10 p-5">
+              <h3 class="font-serif text-2xl font-semibold text-gold">Telemedicine</h3>
+              <p class="mt-2 text-sm leading-7 text-text-muted">Rural outreach through the Manko'o Digital Dreams
+                network for remote diagnosis.</p>
+            </article>
+            <article class="rounded-xl border border-gold/30 bg-gold/10 p-5">
+              <h3 class="font-serif text-2xl font-semibold text-gold">Partnerships</h3>
+              <p class="mt-2 text-sm leading-7 text-text-muted">Collaborating with US foundations, universities, and
+                global health institutions.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION PROGRAMMES -->
+    <section id="programmes" class="reveal-ready bg-navy px-4 py-20 md:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-12 text-center">
+          <p class="mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+            <span class="h-px w-6 bg-gold"></span>What We Do
+          </p>
+          <h2 class="font-serif text-4xl font-light text-white md:text-6xl">Clinical Programs &amp; <em
+              class="italic text-gold">Services</em></h2>
+        </div>
+        <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <article
+            class="program-card reveal-ready stagger-delay overflow-hidden rounded-2xl border border-gold/25 bg-deep-blue"
+            style="--delay:0ms">
+            <div class="relative h-44">
+              <img src="images/salle_operation.jpg" alt="Salle d'opération pour endoscopie urologique" loading="lazy"
+                class="h-full w-full object-cover rounded-t-2xl hover:scale-[1.02] transition-transform duration-500 shadow-lg shadow-gold/10">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep-blue via-deep-blue/40 to-transparent"></div>
+            </div>
+            <div class="p-6">
+              <p class="font-serif text-5xl text-gold/20">01</p>
+              <h3 class="font-serif text-3xl text-white">Endoscopic Urology</h3>
+              <p class="mt-3 text-sm leading-7 text-text-muted">State-of-the-art cystoscopy, ureteroscopy, laser
+                lithotripsy, and minimally invasive surgery at Clinique Saint Cyr — Douala's premier endoscopic urology
+                center.</p>
+              <p class="mt-4 border-t border-gold/20 pt-3 text-xs uppercase tracking-[0.16em] text-gold">Douala,
+                Cameroon</p>
+            </div>
+          </article>
+          <article
+            class="program-card reveal-ready stagger-delay overflow-hidden rounded-2xl border border-gold/25 bg-deep-blue"
+            style="--delay:100ms">
+            <div class="relative h-44">
+              <img src="images/assistance.jpg" alt="Assistance médicale et sociale aux patients vulnérables"
+                loading="lazy"
+                class="h-full w-full object-cover rounded-t-2xl hover:scale-[1.02] transition-transform duration-500 shadow-lg shadow-gold/10">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep-blue via-deep-blue/40 to-transparent"></div>
+            </div>
+            <div class="p-6">
+              <p class="font-serif text-5xl text-gold/20">02</p>
+              <h3 class="font-serif text-3xl text-white">Free Care Initiative</h3>
+              <p class="mt-3 text-sm leading-7 text-text-muted">Zero-cost full episodes of care — consultation, imaging,
+                surgery, and follow-up — for patients referred by the Nzueke Foundation (USA) and documented indigent
+                patients.</p>
+              <p class="mt-4 border-t border-gold/20 pt-3 text-xs uppercase tracking-[0.16em] text-gold">Dual-Category
+                Model</p>
+            </div>
+          </article>
+          <article
+            class="program-card reveal-ready stagger-delay overflow-hidden rounded-2xl border border-gold/25 bg-deep-blue"
+            style="--delay:200ms">
+            <div class="relative flex h-44 items-center justify-center bg-gradient-to-br from-deep-blue to-navy">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-gold/70" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M12 20s8-4 8-10a8 8 0 10-16 0c0 6 8 10 8 10z" />
+                <circle cx="12" cy="10" r="2.5" stroke-width="1.5" />
+              </svg>
+            </div>
+            <div class="p-6">
+              <p class="font-serif text-5xl text-gold/20">03</p>
+              <h3 class="font-serif text-3xl text-white">Rural Outreach</h3>
+              <p class="mt-3 text-sm leading-7 text-text-muted">Partnering with the Manko'o Digital Dreams program to
+                bring specialist urology consultation to villages in the Littoral, West, and other underserved regions
+                of Cameroon.</p>
+              <p class="mt-4 border-t border-gold/20 pt-3 text-xs uppercase tracking-[0.16em] text-gold">Manko'o Pilot ·
+                Bangangté</p>
+            </div>
+          </article>
+          <article
+            class="program-card reveal-ready stagger-delay overflow-hidden rounded-2xl border border-gold/25 bg-deep-blue"
+            style="--delay:300ms">
+            <div class="relative h-44">
+              <img src="images/salle_equiper.jpg" alt="Salle équipée en matériel urologique moderne" loading="lazy"
+                class="h-full w-full object-cover rounded-t-2xl hover:scale-[1.02] transition-transform duration-500 shadow-lg shadow-gold/10">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep-blue via-deep-blue/40 to-transparent"></div>
+            </div>
+            <div class="p-6">
+              <p class="font-serif text-5xl text-gold/20">04</p>
+              <h3 class="font-serif text-3xl text-white">Equipment Access</h3>
+              <p class="mt-3 text-sm leading-7 text-text-muted">Working with Kaaynos SARL and the Nzueke Foundation to
+                source, import, and deploy donated urology equipment — endoscopes, lithotripters, ultrasound units, and
+                more.</p>
+              <p class="mt-4 border-t border-gold/20 pt-3 text-xs uppercase tracking-[0.16em] text-gold">US Donors
+                Welcome</p>
+            </div>
+          </article>
+          <article
+            class="program-card reveal-ready stagger-delay overflow-hidden rounded-2xl border border-gold/25 bg-deep-blue"
+            style="--delay:400ms">
+            <div class="relative h-44">
+              <img src="images/salle_operation1.jpg" alt="Bloc opératoire utilisé pour la formation médicale"
+                loading="lazy"
+                class="h-full w-full object-cover rounded-t-2xl hover:scale-[1.02] transition-transform duration-500 shadow-lg shadow-gold/10">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep-blue via-deep-blue/40 to-transparent"></div>
+            </div>
+            <div class="p-6">
+              <p class="font-serif text-5xl text-gold/20">05</p>
+              <h3 class="font-serif text-3xl text-white">Medical Training</h3>
+              <p class="mt-3 text-sm leading-7 text-text-muted">Training nurses, general practitioners, and specialists
+                in endoscopic techniques. Demonstrated at district hospitals including CHR Garoua at Bockle.</p>
+              <p class="mt-4 border-t border-gold/20 pt-3 text-xs uppercase tracking-[0.16em] text-gold">Capacity
+                Building</p>
+            </div>
+          </article>
+          <article
+            class="program-card reveal-ready stagger-delay overflow-hidden rounded-2xl border border-gold/25 bg-deep-blue"
+            style="--delay:500ms">
+            <div class="relative flex h-44 items-center justify-center bg-gradient-to-br from-deep-blue to-navy">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-gold/70" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M9 17v-6m3 6V7m3 10v-3m4 6H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v12a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <div class="p-6">
+              <p class="font-serif text-5xl text-gold/20">06</p>
+              <h3 class="font-serif text-3xl text-white">Research (THEO)</h3>
+              <p class="mt-3 text-sm leading-7 text-text-muted">Participating in the THEO Research Program with George
+                Washington University to advance evidence-based urological care for low-resource settings in Sub-Saharan
+                Africa.</p>
+              <p class="mt-4 border-t border-gold/20 pt-3 text-xs uppercase tracking-[0.16em] text-gold">GWU ·
+                Washington DC</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOUVELLE SECTION PLATEAU TECHNIQUE -->
+    <section id="plateau-technique" class="reveal-ready border-y border-gold/25 bg-deep-blue px-4 py-20 md:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-12 text-center">
+          <p class="mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+            <span class="h-px w-6 bg-gold"></span>Our Facilities
+          </p>
+          <h2 class="font-serif text-4xl font-light text-white md:text-6xl">Plateau Technique &amp; <em
+              class="italic text-gold">Infrastructure</em></h2>
+          <p class="mx-auto mt-4 max-w-3xl text-sm leading-7 text-cream/80">Des espaces de soins modernes, un
+            environnement sécurisé et des équipements spécialisés au service d'une urologie accessible et de qualité.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <div
+            class="facility-card reveal-ready stagger-delay bg-navy rounded-2xl overflow-hidden border border-gold/30"
+            style="--delay: 0ms;">
+            <img src="images/salle_operation2.jpg" alt="Endoscopic Operating Room – View 2" loading="lazy"
+              class="w-full h-56 object-cover rounded-t-xl transition-transform duration-500">
+            <div class="p-5 bg-deep-blue">
+              <h3 class="font-serif text-xl text-gold">Endoscopic Operating Room – View 2</h3>
+              <p class="text-sm text-text-muted mt-2">Equipped for high-precision urological endoscopic interventions.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div
+            class="facility-card reveal-ready stagger-delay bg-navy rounded-2xl overflow-hidden border border-gold/30"
+            style="--delay: 100ms;">
+            <img src="images/salle_patient2.jpg" alt="Patient Care Unit – View 2" loading="lazy"
+              class="w-full h-56 object-cover rounded-t-xl transition-transform duration-500">
+            <div class="p-5 bg-deep-blue">
+              <h3 class="font-serif text-xl text-gold">Patient Care Unit – View 2</h3>
+              <p class="text-sm text-text-muted mt-2">Dedicated space for post-operative patient care.</p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div
+            class="facility-card reveal-ready stagger-delay bg-navy rounded-2xl overflow-hidden border border-gold/30"
+            style="--delay: 200ms;">
+            <img src="images/salle_patient3.jpg" alt="Patient Care Unit – View 3" loading="lazy"
+              class="w-full h-56 object-cover rounded-t-xl transition-transform duration-500">
+            <div class="p-5 bg-deep-blue">
+              <h3 class="font-serif text-xl text-gold">Patient Care Unit – View 3</h3>
+              <p class="text-sm text-text-muted mt-2">Comfort and hygiene at the core of our care model.</p>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div
+            class="facility-card reveal-ready stagger-delay bg-navy rounded-2xl overflow-hidden border border-gold/30"
+            style="--delay: 300ms;">
+            <img src="images/salle_attente2.jpg" alt="Reception Area – View 2" loading="lazy"
+              class="w-full h-56 object-cover rounded-t-xl transition-transform duration-500">
+            <div class="p-5 bg-deep-blue">
+              <h3 class="font-serif text-xl text-gold">Reception Area – View 2</h3>
+              <p class="text-sm text-text-muted mt-2">A welcoming and modern waiting area.</p>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div
+            class="facility-card reveal-ready stagger-delay bg-navy rounded-2xl overflow-hidden border border-gold/30"
+            style="--delay: 400ms;">
+            <img src="images/salle_attente3.jpg" alt="Reception Area – View 3" loading="lazy"
+              class="w-full h-56 object-cover rounded-t-xl transition-transform duration-500">
+            <div class="p-5 bg-deep-blue">
+              <h3 class="font-serif text-xl text-gold">Reception Area – View 3</h3>
+              <p class="text-sm text-text-muted mt-2">Comfort and privacy for all our patients.</p>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div
+            class="facility-card reveal-ready stagger-delay bg-navy rounded-2xl overflow-hidden border border-gold/30"
+            style="--delay: 500ms;">
+            <img src="images/equipement_personnel.jpg" alt="Staff Equipment" loading="lazy"
+              class="w-full h-56 object-cover rounded-t-xl transition-transform duration-500">
+            <div class="p-5 bg-deep-blue">
+              <h3 class="font-serif text-xl text-gold">Staff Equipment</h3>
+              <p class="text-sm text-text-muted mt-2">Protection and professional tools for our medical team.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION MANKOO PROJECT -->
+    <section id="mankoo"
+      class="reveal-ready relative overflow-hidden border-y border-gold/25 bg-[linear-gradient(135deg,#0d1e38,#0a1628)] px-4 py-20 md:px-8">
+      <img src="images/jardin_terrase.jpg" alt="Jardin terrasse en ambiance du projet Manko'o" loading="lazy"
+        class="absolute inset-0 h-full w-full object-cover opacity-10 rounded-2xl hover:scale-[1.02] transition-transform duration-500">
+      <div class="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_1.1fr]">
+        <div>
+          <p
+            class="mb-4 inline-flex items-center gap-2 rounded-full border border-gold/70 bg-gold/20 px-4 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+            Pilot Project</p>
+          <p class="mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-gold">
+            <span class="h-px w-6 bg-gold"></span>Manko'o, Near Bangangté
+          </p>
+          <h2 class="font-serif text-4xl font-light leading-tight text-white md:text-6xl">The <em
+              class="italic text-gold">Manko'o</em><br>Digital Dreams<br>Urology Program</h2>
+          <div class="mt-8 space-y-4 text-base leading-8 text-cream/85">
+            <p>Manko'o is a village near Bangangté in the West Region of Cameroon, home to a pioneering
+              community-centered digital health program — the <strong>Manko'o Digital Dreams Initiative</strong>.
+              Fondation Saint Cyr serves as the specialist urology hub for this telemedicine network.</p>
+            <p>Through this pilot, patients in Manko'o and surrounding communities receive remote urology consultations,
+              triage, and referral management — all at zero cost when referred through the Nzueke Foundation or
+              identified as indigent.</p>
+            <p>This program is also embedded within the <strong>THEO Research Program</strong> with George Washington
+              University (GWU), advancing evidence-based care models for underserved populations in Sub-Saharan Africa.
+              Université des Montagnes is a key local academic partner for this initiative.</p>
+            <p>Equipment for this program is sourced and channeled by <strong>Kaaynos SARL</strong> (Douala),
+              coordinated under a formal Memorandum of Understanding signed March 17, 2026.</p>
+          </div>
+          <div class="mt-8 space-y-2 text-sm text-gold-light">
+            <a class="block transition hover:translate-x-1 hover:text-gold" href="https://mankoovillage.org"
+              target="_blank" rel="noopener noreferrer">→ mankoovillage.org — Official Village Website</a>
+            <a class="block transition hover:translate-x-1 hover:text-gold"
+              href="https://en.wikipedia.org/wiki/Manko%27o" target="_blank" rel="noopener noreferrer">→ Manko'o —
+              Wikipedia</a>
+            <a class="block transition hover:translate-x-1 hover:text-gold" href="https://www.nzueke.org"
+              target="_blank" rel="noopener noreferrer">→ nzueke.org — Nzueke Foundation (USA)</a>
+            <a class="block transition hover:translate-x-1 hover:text-gold" href="https://www.kaaynos.com"
+              target="_blank" rel="noopener noreferrer">→ kaaynos.com — Kaaynos SARL (Equipment Partner)</a>
+            <a class="block transition hover:translate-x-1 hover:text-gold" href="https://www.udm.ac.cm" target="_blank"
+              rel="noopener noreferrer">→ udm.ac.cm — Université des Montagnes</a>
+          </div>
+        </div>
+        <aside class="rounded-2xl border border-gold/35 bg-gold/10 p-6 backdrop-blur-sm">
+          <h3 class="border-b border-gold/30 pb-4 font-serif text-3xl font-semibold text-gold">MOU Highlights — March
+            17, 2026</h3>
+          <div class="mt-4 space-y-4 text-sm leading-7 text-text-muted">
+            <p><span class="font-semibold text-cream">Equipment Transfer:</span> Kaaynos sources endoscopes,
+              lithotripters, ultrasound units, and consumables — transferred to Fondation Saint Cyr at no cost.</p>
+            <p><span class="font-semibold text-cream">Free Care — Category 1:</span> All patients formally referred by
+              the Nzueke Foundation receive complete urological care at zero cost, no exceptions.</p>
+            <p><span class="font-semibold text-cream">Free Care — Category 2:</span> Patients with documented indigence,
+              assessed by a Fondation Saint Cyr social worker, receive fully free care.</p>
+            <p><span class="font-semibold text-cream">Sustainability:</span> Full-price revenue from standard patients
+              is reinvested in the program — creating a self-sustaining model for long-term impact.</p>
+            <p><span class="font-semibold text-cream">Telemedicine:</span> Fondation Saint Cyr is the primary urology
+              specialist hub within the Manko'o Digital Dreams network.</p>
+            <p><span class="font-semibold text-cream">Duration:</span> 3-year renewable agreement. Quarterly reporting,
+              annual joint review meetings, bilingual (FR/EN) documentation.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION APPEL AUX DONS -->
+    <section id="dons" class="reveal-ready bg-gold px-4 py-20 text-navy md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.35fr_1fr]">
+        <div>
+          <h2 class="font-serif text-4xl font-light leading-tight md:text-6xl"><strong class="font-bold">Help Us
+              Equip</strong><br>Cameroon's Urology Centers</h2>
+          <div class="mt-7 space-y-4 text-base leading-8 text-navy/80">
+            <p>Used and refurbished urology equipment from American hospitals, clinics, and medical schools can save
+              lives in Cameroon. We are actively seeking donations of working or repairable equipment for the Manko'o
+              pilot and Fondation Saint Cyr's Douala center.</p>
+            <p>All donated equipment is received by <strong>Kaaynos SARL</strong>, officially logged, and transferred
+              under a formal Equipment Transfer Protocol to Fondation Saint Cyr — with full transparency and impact
+              reporting.</p>
+          </div>
+          <ul class="mt-7 space-y-2">
+            <li class="border-b border-navy/20 py-2 text-sm font-medium">✓ Endoscopes &amp; cystoscopes (flexible or
+              rigid)</li>
+            <li class="border-b border-navy/20 py-2 text-sm font-medium">✓ Laser lithotripters &amp; stone management
+              systems</li>
+            <li class="border-b border-navy/20 py-2 text-sm font-medium">✓ Ultrasound units (urological)</li>
+            <li class="border-b border-navy/20 py-2 text-sm font-medium">✓ Surgical instruments &amp; consumables</li>
+            <li class="border-b border-navy/20 py-2 text-sm font-medium">✓ Light sources, camera systems, monitors</li>
+            <li class="border-b border-navy/20 py-2 text-sm font-medium">✓ Urodynamics equipment</li>
+          </ul>
+          <a href="#contact"
+            class="mt-8 inline-block rounded-lg bg-navy px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-gold transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-gold/20 hover:bg-deep-blue active:scale-95">Contact
+            Us to Donate</a>
+        </div>
+        <div class="relative min-h-[540px]">
+          <img src="images/equipement.jpg" alt="Équipements médicaux urologiques disponibles pour les dons"
+            loading="lazy"
+            class="absolute right-0 top-0 h-72 w-[85%] rounded-2xl object-cover shadow-lg shadow-gold/10 hover:scale-[1.02] transition-transform duration-500">
+          <img src="images/appareil.jpg" alt="Appareil médical compact pour diagnostic urologique" loading="lazy"
+            class="absolute left-2 top-3 h-32 w-40 rounded-xl border-2 border-navy/30 object-cover shadow-lg shadow-gold/10 hover:scale-105 transition-transform">
+          <img src="images/salle_equiper.jpg" alt="Appareil médical spécialisé en urologie" loading="lazy"
+            class="absolute bottom-28 left-0 h-44 w-52 rounded-2xl border-4 border-gold/40 object-cover shadow-lg shadow-gold/10 hover:scale-[1.02] transition-transform duration-500">
+          <img src="images/groupe_electrogene.jpg"
+            alt="Infrastructure énergétique avec groupe électrogène pour continuité des soins" loading="lazy"
+            class="absolute bottom-0 right-4 h-44 w-[80%] rounded-2xl object-cover shadow-lg shadow-gold/10 hover:scale-[1.02] transition-transform duration-500">
+        </div>
+      </div>
+    </section>
+
+    <!-- NOUVELLE SECTION GALERIE -->
+    <section id="galerie" class="reveal-ready border-y border-gold/25 bg-navy px-4 py-20 md:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-10 text-center">
+          <p class="mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+            <span class="h-px w-6 bg-gold"></span>Galerie
+          </p>
+          <h2 class="font-serif text-4xl font-light text-white md:text-6xl">Our Spaces &amp; <em
+              class="italic text-gold">Field Actions</em></h2>
+        </div>
+
+        <div class="overflow-hidden rounded-2xl border border-gold/30 bg-deep-blue/70 p-4 md:p-6">
+          <div id="carouselTrack" class="carousel-track relative h-[320px] md:h-[420px]">
+            <article class="carousel-slide active h-full w-full">
+              <div class="relative h-full w-full">
+                <img src="images/plaque_saint_cyr.jpg" alt="Official Plaque – Fondation Saint Cyr" loading="lazy"
+                  class="h-full w-full rounded-2xl object-cover shadow-lg shadow-gold/10">
+                <div
+                  class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent h-1/3 rounded-b-2xl">
+                </div>
+                <div class="absolute bottom-6 left-6 md:bottom-8 md:left-8">
+                  <p class="text-xs md:text-sm uppercase tracking-widest text-gold font-semibold drop-shadow-md">
+                    Official Plaque – Fondation Saint Cyr</p>
+                </div>
+              </div>
+            </article>
+            <article class="carousel-slide h-full w-full">
+              <div class="relative h-full w-full">
+                <img src="images/toilette.jpg" alt="Modern Sanitary Block 1" loading="lazy"
+                  class="h-full w-full rounded-2xl object-cover shadow-lg shadow-gold/10">
+                <div
+                  class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent h-1/3 rounded-b-2xl">
+                </div>
+                <div class="absolute bottom-6 left-6 md:bottom-8 md:left-8">
+                  <p class="text-xs md:text-sm uppercase tracking-widest text-gold font-semibold drop-shadow-md">Modern
+                    Sanitary Block 1</p>
+                </div>
+              </div>
+            </article>
+            <article class="carousel-slide h-full w-full">
+              <div class="relative h-full w-full">
+                <img src="images/toilette2.jpg" alt="Modern Sanitary Block 2" loading="lazy"
+                  class="h-full w-full rounded-2xl object-cover shadow-lg shadow-gold/10">
+                <div
+                  class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent h-1/3 rounded-b-2xl">
+                </div>
+                <div class="absolute bottom-6 left-6 md:bottom-8 md:left-8">
+                  <p class="text-xs md:text-sm uppercase tracking-widest text-gold font-semibold drop-shadow-md">Modern
+                    Sanitary Block 2</p>
+                </div>
+              </div>
+            </article>
+            <article class="carousel-slide h-full w-full">
+              <div class="relative h-full w-full">
+                <img src="images/toilette3.jpg" alt="Modern Sanitary Block 3" loading="lazy"
+                  class="h-full w-full rounded-2xl object-cover shadow-lg shadow-gold/10">
+                <div
+                  class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent h-1/3 rounded-b-2xl">
+                </div>
+                <div class="absolute bottom-6 left-6 md:bottom-8 md:left-8">
+                  <p class="text-xs md:text-sm uppercase tracking-widest text-gold font-semibold drop-shadow-md">Modern
+                    Sanitary Block 3</p>
+                </div>
+              </div>
+            </article>
+            <article class="carousel-slide h-full w-full">
+              <div class="relative h-full w-full">
+                <img src="images/26.jpg" alt="Centre Saint Cyr – General View" loading="lazy"
+                  class="h-full w-full rounded-2xl object-cover shadow-lg shadow-gold/10">
+                <div
+                  class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent h-1/3 rounded-b-2xl">
+                </div>
+                <div class="absolute bottom-6 left-6 md:bottom-8 md:left-8">
+                  <p class="text-xs md:text-sm uppercase tracking-widest text-gold font-semibold drop-shadow-md">Centre
+                    Saint Cyr – General View</p>
+                </div>
+              </div>
+            </article>
+            <article class="carousel-slide h-full w-full">
+              <div class="relative h-full w-full">
+                <img src="images/salle_operation.jpg" alt="Main Operating Room" loading="lazy"
+                  class="h-full w-full rounded-2xl object-cover shadow-lg shadow-gold/10">
+                <div
+                  class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent h-1/3 rounded-b-2xl">
+                </div>
+                <div class="absolute bottom-6 left-6 md:bottom-8 md:left-8">
+                  <p class="text-xs md:text-sm uppercase tracking-widest text-gold font-semibold drop-shadow-md">Main
+                    Operating Room</p>
+                </div>
+              </div>
+            </article>
+            <article class="carousel-slide h-full w-full">
+              <div class="relative h-full w-full">
+                <img src="images/entree_du_centre.jpg" alt="Centre Entrance" loading="lazy"
+                  class="h-full w-full rounded-2xl object-cover shadow-lg shadow-gold/10">
+                <div
+                  class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent h-1/3 rounded-b-2xl">
+                </div>
+                <div class="absolute bottom-6 left-6 md:bottom-8 md:left-8">
+                  <p class="text-xs md:text-sm uppercase tracking-widest text-gold font-semibold drop-shadow-md">Centre
+                    Entrance</p>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="mt-5 flex items-center justify-between">
+            <button id="prevSlide"
+              class="rounded-lg border border-gold/50 px-4 py-2 text-xs uppercase tracking-[0.16em] text-gold transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-gold/20 active:scale-95">Previous</button>
+            <div id="carouselDots" class="flex items-center gap-2"></div>
+            <button id="nextSlide"
+              class="rounded-lg border border-gold/50 px-4 py-2 text-xs uppercase tracking-[0.16em] text-gold transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-gold/20 active:scale-95">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION CONTACT -->
+    <section id="contact" class="reveal-ready bg-deep-blue px-4 py-20 md:px-8">
+      <div class="mx-auto grid max-w-7xl gap-10 xl:grid-cols-[1fr_1.15fr]">
+        <div class="space-y-6">
+          <div class="overflow-hidden rounded-2xl border border-gold/25">
+            <img src="images/salle_attente1.jpg" alt="Salle d'attente des patients du Centre Saint Cyr" loading="lazy"
+              class="h-72 w-full rounded-2xl object-cover shadow-lg shadow-gold/10 hover:scale-[1.02] transition-transform duration-500">
+          </div>
+          <div class="rounded-2xl border border-gold/25 bg-navy/40 p-5">
+            <div class="mb-4 flex items-center gap-4">
+              <img src="images/bureau.jpg" alt="Bureau de direction de la Fondation Saint Cyr" loading="lazy"
+                class="h-16 w-16 rounded-xl object-cover shadow-lg shadow-gold/10 hover:scale-[1.02] transition-transform duration-500">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-gold">Address</p>
+                <p class="text-sm text-text-muted">Derrière Hôtel de l'Air, Bonapriso, Douala - BP 6235</p>
+              </div>
+            </div>
+            <div class="space-y-3 text-sm text-text-muted">
+              <p><span class="text-gold">Email:</span> <a href="mailto:cyrkamadjou@yahoo.fr"
+                  class="hover:text-gold-light">cyrkamadjou@yahoo.fr</a></p>
+              <p><span class="text-gold">Phone:</span> +237 6 59 51 05 67</p>
+              <p><span class="text-gold">Legal Status:</span> Arrêté Préfectoral N° 302 AP/C19/SASC · Signed December
+                18, 2025</p>
+            </div>
+          </div>
+          <div class="overflow-hidden rounded-2xl border border-gold/25">
+            <iframe title="Carte Google Maps Bonapriso Douala" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="h-[300px] w-full rounded-2xl [filter:invert(.9)_hue-rotate(180deg)_contrast(.9)]"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3979.8!2d9.7!3d4.05!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sBonapriso%2C%20Douala%2C%20Cameroun!5e0!3m2!1sfr!2scm!4v1690000000000"></iframe>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-gold/30 bg-gold/5 p-6 md:p-8">
+          <p class="mb-3 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+            <span class="h-px w-6 bg-gold"></span>Get In Touch
+          </p>
+          <h2 class="font-serif text-5xl font-light text-white">Contact<br><em class="italic text-gold">Fondation Saint
+              Cyr</em></h2>
+          <form id="contactForm" novalidate class="mt-8 space-y-4">
+            <div class="grid gap-4 md:grid-cols-2">
+              <div>
+                <label class="mb-2 block text-xs uppercase tracking-[0.18em] text-gold">First Name</label>
+                <input data-required type="text"
+                  class="required-field w-full rounded-xl border border-gold/25 bg-navy/60 px-4 py-3 text-sm outline-none focus:border-gold">
+                <p class="error-msg mt-1 hidden text-xs text-red-400">This field is required</p>
+              </div>
+              <div>
+                <label class="mb-2 block text-xs uppercase tracking-[0.18em] text-gold">Last Name</label>
+                <input data-required type="text"
+                  class="required-field w-full rounded-xl border border-gold/25 bg-navy/60 px-4 py-3 text-sm outline-none focus:border-gold">
+                <p class="error-msg mt-1 hidden text-xs text-red-400">This field is required</p>
+              </div>
+            </div>
+            <div>
+              <label class="mb-2 block text-xs uppercase tracking-[0.18em] text-gold">Email Address</label>
+              <input data-required type="email"
+                class="required-field w-full rounded-xl border border-gold/25 bg-navy/60 px-4 py-3 text-sm outline-none focus:border-gold">
+              <p class="error-msg mt-1 hidden text-xs text-red-400">This field is required</p>
+            </div>
+            <div>
+              <label class="mb-2 block text-xs uppercase tracking-[0.18em] text-gold">Organization / Institution</label>
+              <input data-required type="text"
+                class="required-field w-full rounded-xl border border-gold/25 bg-navy/60 px-4 py-3 text-sm outline-none focus:border-gold">
+              <p class="error-msg mt-1 hidden text-xs text-red-400">This field is required</p>
+            </div>
+            <div>
+              <label class="mb-2 block text-xs uppercase tracking-[0.18em] text-gold">Purpose of Contact</label>
+              <select data-required
+                class="required-field w-full rounded-xl border border-gold/25 bg-navy/60 px-4 py-3 text-sm outline-none focus:border-gold">
+                <option value="">Select a topic...</option>
+                <option>Equipment Donation (US Donor)</option>
+                <option>Patient Referral — Nzueke Foundation</option>
+                <option>Research Collaboration (THEO / GWU)</option>
+                <option>Partnership Inquiry</option>
+                <option>Media / Press</option>
+                <option>General Inquiry</option>
+              </select>
+              <p class="error-msg mt-1 hidden text-xs text-red-400">This field is required</p>
+            </div>
+            <div>
+              <label class="mb-2 block text-xs uppercase tracking-[0.18em] text-gold">Message</label>
+              <textarea data-required rows="5"
+                class="required-field w-full rounded-xl border border-gold/25 bg-navy/60 px-4 py-3 text-sm outline-none focus:border-gold"></textarea>
+              <p class="error-msg mt-1 hidden text-xs text-red-400">This field is required</p>
+            </div>
+            <button id="submitBtn" type="submit"
+              class="w-full rounded-lg bg-gold px-5 py-3 text-xs font-bold uppercase tracking-[0.2em] text-navy transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-gold/20 hover:bg-gold-light active:scale-95">Send
+              Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION PARTENAIRES -->
+    <section id="partenaires" class="reveal-ready border-t border-gold/25 bg-navy px-4 py-14 md:px-8">
+      <div class="mx-auto max-w-7xl text-center">
+        <p class="mb-8 text-xs font-semibold uppercase tracking-[0.25em] text-text-muted">Partners &amp; Collaborators
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-8">
+          <a href="https://www.nzueke.org" target="_blank" rel="noopener noreferrer"
+            class="font-serif text-2xl text-cream/40 transition hover:text-gold">Nzueke Foundation</a>
+          <a href="https://www.kaaynos.com" target="_blank" rel="noopener noreferrer"
+            class="font-serif text-2xl text-cream/40 transition hover:text-gold">Kaaynos SARL</a>
+          <a href="https://mankoovillage.org" target="_blank" rel="noopener noreferrer"
+            class="font-serif text-2xl text-cream/40 transition hover:text-gold">Manko'o Digital Dreams</a>
+          <a href="https://www.gwu.edu" target="_blank" rel="noopener noreferrer"
+            class="font-serif text-2xl text-cream/40 transition hover:text-gold">George Washington University</a>
+          <a href="https://www.udm.ac.cm" target="_blank" rel="noopener noreferrer"
+            class="font-serif text-2xl text-cream/40 transition hover:text-gold">Université des Montagnes</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION FOOTER -->
+  <footer class="reveal-ready relative overflow-hidden border-t border-gold/25 px-4 py-10 md:px-8">
+    <img src="images/entree_du_centre.jpg" alt="Texture de fond du footer de la Fondation Saint Cyr" loading="lazy"
+      class="absolute inset-0 h-full w-full rounded-2xl object-cover blur-md brightness-50 hover:scale-[1.02] transition-transform duration-500">
+    <div
+      class="relative mx-auto flex max-w-7xl flex-col gap-4 text-center lg:flex-row lg:items-center lg:justify-between lg:text-left">
+      <p class="font-serif text-2xl font-semibold text-gold">Fondation Saint Cyr</p>
+      <p class="text-xs leading-6 text-cream/75">© 2026 Fondation Saint Cyr · Arrêté N° 302 AP/C19/SASC · Bonapriso,
+        Douala, Cameroon<br><span class="text-[11px] opacity-70">Advancing urological care for all Cameroonians ·
+          Zero-cost care for those in need</span></p>
+      <p class="text-xs leading-6 text-cream/75 lg:text-right">Website by <a href="https://www.kaaynos.com"
+          target="_blank" rel="noopener noreferrer" class="text-gold hover:text-gold-light">Kaaynos SARL</a><br><span
+          class="text-[11px] opacity-70">In collaboration with the Manko'o Digital Dreams Program</span></p>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP BUTTON - NEW VERSION -->
+  <a id="whatsappBtn" 
+     href="https://wa.me/237659510567?text=Bonjour%20Fondation%20Saint%20Cyr%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20vos%20programmes%20et%20vos%20besoins%20en%20%C3%A9quipement."
+     target="_blank" 
+     class="fixed bottom-6 right-6 z-[99999] flex items-center gap-3 bg-[#25D366] text-white shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 rounded-full md:rounded-2xl px-4 py-3 md:px-6">
+    
+    <!-- SVG Icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.472-.148-.67.15-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.485-.888-.788-1.48-1.76-1.653-2.034-.173-.274-.018-.422.13-.56.134-.134.298-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.372-.05-.52-.1-.149-.67-1.612-.917-2.207-.24-.595-.49-.51-.67-.52-.18-.01-.37-.01-.52-.01-.15 0-.52.06-.79.37-.27.31-1.03 1.01-1.03 2.46 0 1.45 1.06 2.85 1.21 3.05.15.2 2.1 3.2 5.1 4.49.3.13.53.2.72.26.3.1.58.08.8.05.22-.04.7-.29 1.2-.79.5-.5.95-1.2 1.07-1.55.12-.35.08-.66-.02-.9z"/>
+      <path d="M12 2C6.48 2 2 6.59 2 12.25c0 2.78.99 5.33 2.64 7.3L3 22l2.58-1.4c1.8 1.1 3.9 1.7 6.12 1.7 5.52 0 10-4.59 10-10.25S17.52 2 12 2zm0 18.25c-1.9 0-3.7-.6-5.2-1.7l-.4-.25-3.1 1.6.8-3.1-.3-.35C3.3 15.3 2.5 13.8 2.5 12.25 2.5 7.7 6.7 4 12 4s9.5 3.7 9.5 8.25-4.2 8.25-9.5 8.25z"/>
+    </svg>
+
+    <span class="hidden md:inline font-medium text-sm">WhatsApp</span>
+  </a>
+
+  <script>
+    // Éléments Navigation
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const navLinks = document.querySelectorAll(".mobile-link");
+
+    // Toggle Menu Mobile Rapide
+    menuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      mobileMenu.classList.toggle("hidden");
+    });
+
+    // Fermer le menu au clic sur un lien ou ailleurs
+    document.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    // Effet au scroll pour la Navbar
+    window.addEventListener("scroll", () => {
+      const navbar = document.getElementById("navbar");
+      if (window.scrollY > 50) {
+        navbar.classList.add("bg-navy/95", "backdrop-blur-md", "shadow-xl");
+      } else {
+        navbar.classList.remove("bg-navy/95", "backdrop-blur-md", "shadow-xl");
+      }
+    });
+
+    // Observer pour les animations d'apparition
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("reveal-show");
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal-ready').forEach(el => observer.observe(el));
+  </script>
+</body>
+
+</html>
